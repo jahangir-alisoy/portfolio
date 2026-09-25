@@ -56,11 +56,11 @@
                         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
                         Contact Me
                     </a>
+                    <a href="assets/resume.pdf" download class="btn btn--outline">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Download Resume
+                    </a>
                 </div>
-                <a href="assets/resume.pdf" download class="btn btn--ghost hero__resume reveal">
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                    Download Resume
-                </a>
             </div>
             <div class="hero__panel reveal">
                 <div class="status-card" id="heroTilt">
@@ -69,12 +69,15 @@
                         <span class="status-card__name">status.sh</span>
                     </div>
                     <div class="status-card__body">
+                        <p class="status-line"><span class="prompt">$</span> java -jar shopery-core.jar</p>
+                        <p class="status-line">INFO  Starting ShoperyCoreApplication...</p>
+                        <p class="status-line status-line--success">INFO  Started ShoperyCoreApplication in <span id="jsBootTime">2.847</span>s</p>
                         <p class="status-line"><span class="prompt">$</span> status --services</p>
                         <ul class="status-list">
                             <li><span class="status-dot"></span><span class="status-name">api-gateway</span><span class="status-meta">healthy · <span class="js-ms" data-base="42">42</span>ms</span></li>
                             <li><span class="status-dot"></span><span class="status-name">auth-service</span><span class="status-meta">healthy · <span class="js-ms" data-base="18">18</span>ms</span></li>
                             <li><span class="status-dot"></span><span class="status-name">payments-service</span><span class="status-meta">healthy · <span class="js-ms" data-base="65">65</span>ms</span></li>
-                            <li><span class="status-dot"></span><span class="status-name">postgres-primary</span><span class="status-meta">healthy · <span class="js-ms" data-base="3">3</span>ms</span></li>
+                            <li><span class="status-dot"></span><span class="status-name">postgres-primary</span><span class="status-meta">healthy · <span class="js-ms" data-base="15">15</span>ms</span></li>
                         </ul>
                         <div class="status-stats">
                             <span>uptime <strong>99.98%</strong></span>
@@ -348,7 +351,7 @@
                         <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                         Last updated: September 2026
                         <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="12" x2="2" y2="12"></line><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
-                        1MB
+                        1.2MB
                     </p>
                 </div>
                 <div class="resume-card__actions">

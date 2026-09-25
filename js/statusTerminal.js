@@ -1,7 +1,12 @@
 (function () {
   var msNodes = Array.prototype.slice.call(document.querySelectorAll('.js-ms'));
   var rpsNode = document.getElementById('jsRps');
-  if (!msNodes.length && !rpsNode) return;
+  var bootTimeNode = document.getElementById('jsBootTime');
+  if (!msNodes.length && !rpsNode && !bootTimeNode) return;
+
+  if (bootTimeNode) {
+    bootTimeNode.textContent = (2.1 + Math.random() * 1.3).toFixed(3);
+  }
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 

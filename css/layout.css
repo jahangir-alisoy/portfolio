@@ -103,10 +103,6 @@
   margin-bottom: var(--space-3);
 }
 
-.hero__resume {
-  display: inline-flex;
-}
-
 .about__inner {
   display: grid;
   grid-template-columns: 0.7fr 1.3fr;
@@ -175,7 +171,7 @@
 }
 
 .honor-card {
-  margin-top: var(--space-5);
+  margin-top: var(--space-8);
   display: flex;
   gap: var(--space-5);
   align-items: stretch;

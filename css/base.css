@@ -135,13 +135,3 @@ h1, h2, h3 {
   border-color: var(--color-accent);
   color: var(--color-accent);
 }
-
-.btn--ghost {
-  color: var(--color-text-muted);
-  border: 1px solid transparent;
-}
-
-.btn--ghost:hover {
-  color: var(--color-text);
-  border-color: var(--color-border);
-}
