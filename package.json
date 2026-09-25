@@ -1,0 +1,9 @@
+{
+  "name": "backend-developer-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal portfolio site for a backend developer.",
+  "scripts": {
+    "start": "npx --yes serve ."
+  }
+}

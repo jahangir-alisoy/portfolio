@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>[Your Name] — Backend Developer</title>
+<meta name="description" content="Backend developer portfolio — Java, Spring Boot, microservices." />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/reset.css" />
+<link rel="stylesheet" href="css/variables.css" />
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/layout.css" />
+<link rel="stylesheet" href="css/components.css" />
+<link rel="stylesheet" href="css/animations.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="header">
+<div class="container header__inner">
+<nav class="nav" id="primaryNav">
+<span class="nav__indicator" id="navIndicator"></span>
+<a href="#home" data-target="home">Home</a>
+<a href="#about" data-target="about">About</a>
+<a href="#projects" data-target="projects">Projects</a>
+<a href="#experience" data-target="experience">Experience</a>
+<a href="#contact" data-target="contact">Contact</a>
+</nav>
+<button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+<span></span><span></span><span></span>
+</button>
+</div>
+</header>
+
+<main>
+<section id="home" class="hero">
+<div class="hero__bg" aria-hidden="true">
+<span class="glow glow--a"></span>
+<span class="glow glow--b"></span>
+</div>
+<div class="container hero__inner">
+<div class="hero__content">
+<div class="badge reveal">
+<span class="badge__dot"></span>
+Available for opportunities
+</div>
+<h1 class="hero__name reveal">[Your Name]</h1>
+<p class="hero__tagline reveal"><span id="typewriter"></span><span class="cursor">|</span></p>
+<p class="hero__desc reveal">[One or two sentences on what you build and what you focus on as an engineer.]</p>
+<div class="hero__actions reveal">
+<a href="#projects" data-target="projects" class="btn btn--primary">
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+View Projects
+</a>
+<a href="#contact" data-target="contact" class="btn btn--outline">
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+Contact Me
+</a>
+</div>
+<a href="assets/resume.pdf" download class="btn btn--ghost hero__resume reveal">
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+Download Resume
+</a>
+</div>
+<div class="hero__panel reveal">
+<div class="status-card" id="heroTilt">
+<div class="status-card__bar">
+<span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+<span class="status-card__name">status.sh</span>
+</div>
+<div class="status-card__body">
+<p class="status-line"><span class="prompt">$</span> status --services</p>
+<ul class="status-list">
+<li><span class="status-dot"></span><span class="status-name">api-gateway</span><span class="status-meta">healthy · <span class="js-ms" data-base="42">42</span>ms</span></li>
+<li><span class="status-dot"></span><span class="status-name">auth-service</span><span class="status-meta">healthy · <span class="js-ms" data-base="18">18</span>ms</span></li>
+<li><span class="status-dot"></span><span class="status-name">payments-service</span><span class="status-meta">healthy · <span class="js-ms" data-base="65">65</span>ms</span></li>
+<li><span class="status-dot"></span><span class="status-name">postgres-primary</span><span class="status-meta">healthy · <span class="js-ms" data-base="3">3</span>ms</span></li>
+</ul>
+<div class="status-stats">
+<span>uptime <strong>99.98%</strong></span>
+<span>requests/sec <strong id="jsRps">1.2k</strong></span>
+</div>
+<p class="status-line"><span class="prompt">$</span> all systems operational <span class="cursor">|</span></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="about" class="about section">
+    <div class="container about__inner">
+    <div class="about__media reveal">
+    <div class="avatar-placeholder">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 3.5-7 8-7s8 3 8 7"></path></svg>
+    <span>Add your photo</span>
+    </div>
+    </div>
+    <div class="about__content">
+        <p class="eyebrow reveal">About</p>
+        <h2 class="section__title reveal">About Me</h2>
+        <p class="about__bio reveal">[A sentence or two about your background — where you're based, what kind of engineer you are.]</p>
+        <p class="about__bio reveal">[What you build day to day, and what you focus on as an engineer.]</p>
+        </div>
+    </div>
+
+    <div class="container">
+    <div class="proficiency-grid">
+    <div class="proficiency-card reveal">
+    <div class="proficiency-card__icon proficiency-card__icon--blue">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+    </div>
+    <h3>Backend Development</h3>
+    <p>Designing and building scalable server-side applications and REST APIs.</p>
+    </div>
+    <div class="proficiency-card reveal">
+    <div class="proficiency-card__icon proficiency-card__icon--orange">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+    </div>
+    <h3>Java</h3>
+    <p>Building robust, object-oriented backend applications with Java.</p>
+    </div>
+    <div class="proficiency-card reveal">
+    <div class="proficiency-card__icon proficiency-card__icon--green">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.89 1.45l8 4A2 2 0 0 1 22 7.24v9.53a2 2 0 0 1-1.11 1.79l-8 4a2 2 0 0 1-1.79 0l-8-4a2 2 0 0 1-1.1-1.8V7.24a2 2 0 0 1 1.11-1.79l8-4a2 2 0 0 1 1.78 0z"></path><polyline points="2.32 6.16 12 11 21.68 6.16"></polyline><line x1="12" y1="22.76" x2="12" y2="11"></line></svg>
+    </div>
+    <h3>Spring Boot</h3>
+    <p>Developing production-ready REST APIs and enterprise applications.</p>
+    </div>
+    <div class="proficiency-card reveal">
+    <div class="proficiency-card__icon proficiency-card__icon--blue">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+    </div>
+    <h3>Data Layer</h3>
+    <p>PostgreSQL, Redis and Kafka — designing schemas, caching, and event streams.</p>
+    </div>
+    <div class="proficiency-card reveal">
+    <div class="proficiency-card__icon proficiency-card__icon--violet">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg>
+    </div>
+    <h3>Architecture</h3>
+    <p>Microservices, event-driven design, and REST APIs that scale.</p>
+    </div>
+    <div class="proficiency-card reveal">
+    <div class="proficiency-card__icon proficiency-card__icon--green">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+    </div>
+    <h3>Tooling &amp; Delivery</h3>
+    <p>Docker, CI/CD pipelines, and Git-driven workflows.</p>
+    </div>
+    </div>
+    </div>
+</section>
+
+<section id="projects" class="projects section">
+<div class="container">
+<p class="eyebrow reveal text-center">Projects</p>
+<h2 class="section__title reveal text-center">A small selection of Projects</h2>
+<div class="projects__grid">
+
+<article class="project-card reveal">
+<div class="project-card__media">
+<span class="badge badge--featured">
+<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+Featured
+</span>
+<svg class="arch-diagram" viewBox="0 0 480 220" fill="none">
+<rect x="10" y="95" width="90" height="34" rx="8" fill="none" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="55" y="116" fill="#8b95a7" font-family="monospace" font-size="11" text-anchor="middle">Client</text>
+<line x1="100" y1="112" x2="150" y2="112" stroke="#2c3448" stroke-width="1.5"/>
+<rect x="150" y="90" width="110" height="44" rx="8" fill="rgba(91,124,250,0.1)" stroke="#5b7cfa" stroke-width="1.5"/>
+<text x="205" y="107" fill="#eef1f6" font-family="monospace" font-size="11" text-anchor="middle">API Gateway</text>
+<text x="205" y="122" fill="#8b95a7" font-family="monospace" font-size="9" text-anchor="middle">JWT · Resilience4j</text>
+<line x1="260" y1="100" x2="330" y2="55" stroke="#2c3448" stroke-width="1.5"/>
+<line x1="260" y1="112" x2="330" y2="112" stroke="#2c3448" stroke-width="1.5"/>
+<line x1="260" y1="124" x2="330" y2="169" stroke="#2c3448" stroke-width="1.5"/>
+<rect x="330" y="35" width="140" height="32" rx="7" fill="none" stroke="#3d475e" stroke-width="1.5"/>
+<text x="400" y="55" fill="#c3cad8" font-family="monospace" font-size="9" text-anchor="middle">shop · product · cart</text>
+<rect x="330" y="96" width="140" height="32" rx="7" fill="none" stroke="#3d475e" stroke-width="1.5"/>
+<text x="400" y="116" fill="#c3cad8" font-family="monospace" font-size="9" text-anchor="middle">order · payment · chat</text>
+<rect x="330" y="153" width="140" height="32" rx="7" fill="none" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="400" y="173" fill="#c3cad8" font-family="monospace" font-size="9" text-anchor="middle">Kafka · Redis · Postgres</text>
+</svg>
+</div>
+<div class="project-card__body">
+<h3>Shopery — Core Microservice</h3>
+<p>Core backend service for Shopery, a multi-vendor e-commerce marketplace: shop and product management, cart and checkout, payments, order lifecycle, wishlists, a blog, and real-time buyer–seller chat over WebSocket, plus AI-assisted features. JWT auth, Kafka-driven notifications, Redis caching, Resilience4j circuit breakers, and 17 versions of Liquibase migrations under the hood.</p>
+<div class="tag-list">
+<span class="tag">Java</span>
+<span class="tag">Spring Boot</span>
+<span class="tag">PostgreSQL</span>
+<span class="tag">Kafka</span>
+<span class="tag">Redis</span>
+<span class="tag">WebSocket</span>
+<span class="tag">Docker</span>
+</div>
+</div>
+<div class="project-card__footer">
+<a class="btn btn--outline btn--sm" href="https://github.com/shopery-app/shopery-core-ms" target="_blank" rel="noopener">
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+Code
+</a>
+<a class="btn btn--outline btn--sm" href="https://github.com/shopery-app" target="_blank" rel="noopener">
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+Org
+</a>
+</div>
+</article>
+
+<article class="project-card project-card--empty reveal">
+<div class="project-card__media project-card__media--placeholder">
+Add a project screenshot or diagram
+</div>
+<div class="project-card__body">
+<h3>[Project Name]</h3>
+<p>[One or two sentences on the problem this project solved, the scale it ran at, and your role.]</p>
+<div class="tag-list">
+<span class="tag">[Tag]</span>
+<span class="tag">[Tag]</span>
+<span class="tag">[Tag]</span>
+</div>
+</div>
+<div class="project-card__footer">
+<a class="btn btn--outline btn--sm" href="#">
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+Code
+</a>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<section id="experience" class="experience section">
+<div class="container">
+<p class="eyebrow reveal text-center">Experience</p>
+<h2 class="section__title reveal text-center">Education &amp; Experience</h2>
+<p class="section__subtitle reveal text-center">[How your path has taken shape so far, and where it's headed next.]</p>
+
+<div class="edu-exp-grid">
+<div class="edu-exp-col reveal">
+<div class="edu-exp-col__heading">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"></path><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"></path></svg>
+Education
+</div>
+<div class="entry-card">
+<span class="entry-card__period">[20XX — Present]</span>
+<h3 class="entry-card__title">[Degree]</h3>
+<a class="entry-card__org" href="#">[Institution]</a>
+<ul class="entry-card__list">
+<li>[Focus area, coursework, or achievement worth mentioning.]</li>
+</ul>
+<div class="tag-list">
+<span class="tag">[Tag]</span>
+<span class="tag">[Tag]</span>
+</div>
+</div>
+</div>
+
+<div class="edu-exp-col reveal">
+<div class="edu-exp-col__heading">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+Experience
+</div>
+<div class="entry-card">
+<span class="entry-card__period">[20XX — Present]</span>
+<h3 class="entry-card__title">[Job Title]</h3>
+<a class="entry-card__org" href="#">[Company Name]</a>
+<ul class="entry-card__list">
+<li>[What you owned: the systems you built or maintained, the scale, and the outcome.]</li>
+</ul>
+<div class="tag-list">
+<span class="tag">[Tag]</span>
+<span class="tag">[Tag]</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="resume-card reveal">
+<div class="resume-card__icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+</div>
+<div class="resume-card__info">
+<h3>[Your_Name]_Resume.pdf</h3>
+<p>
+<svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+Last updated [Month Year]
+<svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="12" x2="2" y2="12"></line><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+[Size]
+</p>
+</div>
+<div class="resume-card__actions">
+<a class="btn btn--primary btn--sm" href="assets/resume.pdf" download>
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+Download Resume
+</a>
+<a class="btn btn--outline btn--sm" href="assets/resume.pdf" target="_blank">
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+View Resume
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" class="contact section">
+<div class="container contact__inner">
+<p class="eyebrow reveal text-center">Contact</p>
+<h2 class="section__title reveal text-center">Let's Build Something Great Together</h2>
+<p class="contact__lead reveal">Have a role, project, or idea in mind? I'd love to hear from you.</p>
+<a class="contact__email reveal" href="mailto:cahangiralisoy313@gmail.com">cahangiralisoy313@gmail.com</a>
+<div class="contact__links reveal">
+<a href="https://github.com/shopery-app" target="_blank" rel="noopener">
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+GitHub
+</a>
+<a href="https://www.linkedin.com/in/jahangiraze/" target="_blank" rel="noopener">
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+LinkedIn
+</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<div class="container footer__inner">
+<span>© <span id="year"></span> [Your Name]. Built with care.</span>
+<a href="#home" data-target="home">Back to top</a>
+</div>
+</footer>
+
+<script src="js/scrollProgress.js" defer></script>
+<script src="js/revealOnScroll.js" defer></script>
+<script src="js/navActive.js" defer></script>
+<script src="js/typewriter.js" defer></script>
+<script src="js/statusTerminal.js" defer></script>
+<script src="js/heroTilt.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
