@@ -222,11 +222,6 @@
   object-position: center top;
 }
 
-.avatar-placeholder span {
-  font-size: 0.85rem;
-  font-family: var(--font-mono);
-}
-
 .about__bio {
   color: var(--color-text-muted);
   max-width: 38rem;
@@ -403,6 +398,155 @@
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
+}
+
+.entry-card__list--roles li {
+  font-size: 0.92rem;
+}
+
+.entry-card__list--roles strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.tech-group__label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+}
+
+.tech-badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.tech-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.tech-badge:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent);
+}
+
+.tech-badge__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tech-badge__dot--blue { background: var(--color-accent); }
+.tech-badge__dot--violet { background: var(--color-violet); }
+.tech-badge__dot--orange { background: #fb923c; }
+.tech-badge__dot--green { background: var(--color-success); }
+
+.honor-card__media {
+  flex: 0 0 180px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.honor-card__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.honor-card__body {
+  flex: 1;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+.honor-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--color-gold-soft);
+  color: var(--color-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.honor-card__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.honor-card__body h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+}
+
+.honor-card__meta {
+  font-family: var(--font-mono);
+  color: var(--color-gold);
+  font-size: 0.8rem;
+}
+
+.honor-card__desc {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.back-to-top {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  z-index: var(--z-fab);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity var(--transition-base), transform var(--transition-base), border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.back-to-top svg {
+  width: 20px;
+  height: 20px;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  border-color: var(--color-accent);
+  background: var(--color-surface-alt);
+  transform: translateY(-3px);
 }
 
 .resume-card {

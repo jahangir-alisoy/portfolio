@@ -37,8 +37,8 @@
   inset: 0;
   z-index: -1;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+          linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(circle at 30% 30%, black, transparent 75%);
   -webkit-mask-image: radial-gradient(circle at 30% 30%, black, transparent 75%);
@@ -128,7 +128,8 @@
 
 .projects__grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(320px, 500px));
+  justify-content: center;
   gap: var(--space-5);
   margin-top: var(--space-6);
 }
@@ -138,6 +139,53 @@
   grid-template-columns: repeat(2, 1fr);
   gap: var(--space-5);
   margin-top: var(--space-6);
+  align-items: start;
+}
+
+.edu-exp-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.tech-stack {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.tech-stack__heading {
+  font-size: 1.2rem;
+  margin-bottom: var(--space-4);
+  text-align: center;
+}
+
+.tech-stack__groups {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-5);
+}
+
+.tech-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.honor-card {
+  margin-top: var(--space-5);
+  display: flex;
+  gap: var(--space-5);
+  align-items: stretch;
+}
+
+.honor-card__heading {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
 }
 
 .contact__inner {
@@ -163,10 +211,10 @@
   padding-block: var(--space-4);
 }
 
-.footer__inner {
+.footer__bottom {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  justify-content: center;
+  text-align: center;
   color: var(--color-text-faint);
   font-size: 0.85rem;
 }

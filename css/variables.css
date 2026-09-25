@@ -14,6 +14,8 @@
   --color-violet: #a78bfa;
   --color-violet-soft: rgba(167, 139, 250, 0.14);
   --color-success: #34d399;
+  --color-gold: #f5b942;
+  --color-gold-soft: rgba(245, 185, 66, 0.12);
 
   --gradient-accent: linear-gradient(135deg, var(--color-accent), var(--color-violet));
 
@@ -44,4 +46,5 @@
 
   --z-nav: 100;
   --z-progress: 110;
+  --z-fab: 95;
 }
