@@ -196,10 +196,36 @@
             <div class="projects__grid">
                 <article class="project-card reveal">
                     <div class="project-card__media">
-<span class="badge badge--featured">
-<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-Featured
-</span>
+                        <span class="badge badge--featured">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            Featured
+                        </span>
+                        <div class="project-gallery">
+                            <div class="project-gallery__track">
+                                <div class="project-gallery__slide">
+                                    <img src="assets/shopery-1.png" alt="Shopery — homepage" class="project-card__image" />
+                                </div>
+                                <div class="project-gallery__slide">
+                                    <img src="assets/shopery-2.png" alt="Shopery — admin dashboard" class="project-card__image" />
+                                </div>
+                                <div class="project-gallery__slide">
+                                    <img src="assets/shopery-3.png" alt="Shopery — user cart" class="project-card__image" />
+                                </div>
+                                <div class="project-gallery__slide">
+                                    <img src="assets/shopery-4.png" alt="Shopery — user profile" class="project-card__image" />
+                                </div>
+                                <div class="project-gallery__slide">
+                                    <img src="assets/shopery-5.png" alt="Shopery — stripe checkout integration" class="project-card__image" />
+                                </div>
+                            </div>
+                            <button class="project-gallery__nav project-gallery__nav--prev" type="button" aria-label="Previous image">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            </button>
+                            <button class="project-gallery__nav project-gallery__nav--next" type="button" aria-label="Next image">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </button>
+                            <div class="project-gallery__dots"></div>
+                        </div>
                     </div>
                     <div class="project-card__body">
                         <h3>Shopery</h3>
@@ -251,7 +277,7 @@ Featured
                         <h3 class="entry-card__title">Backend Development, Software Development</h3>
                         <a class="entry-card__org" href="https://abbtech.az/" target="_blank">ABB Tech Academy</a>
                         <ul class="entry-card__list">
-                            <li>Completed with Honors — Backend Track 7 (Java), ABB Innovation.</li>
+                            <li>Completed with Honors — Backend Track 7 (Java)</li>
                         </ul>
                         <div class="tag-list">
                             <span class="tag">Java</span>
@@ -375,6 +401,7 @@ Featured
 <script src="js/statusTerminal.js" defer></script>
 <script src="js/heroTilt.js" defer></script>
 <script src="js/backToTop.js" defer></script>
+<script src="js/projectGallery.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>

@@ -128,7 +128,7 @@
 
 .projects__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 500px));
+  grid-template-columns: repeat(auto-fit, minmax(320px, 560px));
   justify-content: center;
   gap: var(--space-5);
   margin-top: var(--space-6);
