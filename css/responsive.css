@@ -38,6 +38,14 @@
   .tech-stack__groups {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .honor-card--showcase {
+    grid-template-columns: 1fr;
+  }
+
+  .lightbox {
+    padding: var(--space-7) var(--space-6);
+  }
 }
 
 @media (max-width: 860px) {
@@ -121,6 +129,51 @@
     flex-basis: auto;
     width: 100%;
     aspect-ratio: 16 / 9;
+  }
+
+  .showcase__stage {
+    aspect-ratio: 4 / 3;
+  }
+
+  .showcase__nav {
+    width: 36px;
+    height: 36px;
+  }
+
+  .showcase__nav--prev {
+    left: var(--space-2);
+  }
+
+  .showcase__nav--next {
+    right: var(--space-2);
+  }
+
+  .showcase__expand {
+    top: var(--space-2);
+    right: var(--space-2);
+    width: 36px;
+    height: 36px;
+  }
+
+  .showcase__thumb {
+    width: 64px;
+  }
+
+  .lightbox {
+    padding: var(--space-7) var(--space-3);
+  }
+
+  .lightbox__nav {
+    width: 40px;
+    height: 40px;
+  }
+
+  .lightbox__nav--prev {
+    left: var(--space-2);
+  }
+
+  .lightbox__nav--next {
+    right: var(--space-2);
   }
 
   .back-to-top {
