@@ -36,17 +36,20 @@
         var index = sections.indexOf(entry.target);
         if (index !== -1) setActive(links[index]);
       });
-    }, { threshold: 0.5 });
+    }, { rootMargin: '-45% 0px -50% 0px' });
 
     sections.forEach(function (section) {
       if (section) observer.observe(section);
     });
   }
 
-  window.addEventListener('resize', function () {
+  function refreshIndicator() {
     var active = nav.querySelector('a.is-active');
     if (active) moveIndicator(active);
-  });
+  }
+
+  window.addEventListener('resize', refreshIndicator);
+  if (document.fonts) document.fonts.ready.then(refreshIndicator);
 
   setActive(links[0]);
 })();
