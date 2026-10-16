@@ -1,14 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jahangir Alisoy</title>
+    <title>Jahangir Alisoy — Back-End Developer</title>
     <meta name="description" content="Backend developer portfolio — Java, Spring Boot, microservices." />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0b1018" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <script src="js/themeInit.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/reset.css" />
     <link rel="stylesheet" href="css/variables.css" />
     <link rel="stylesheet" href="css/base.css" />
@@ -16,13 +19,27 @@
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/animations.css" />
     <link rel="stylesheet" href="css/responsive.css" />
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "./js/vendor/three/three.module.min.js",
+                "three/addons/": "./js/vendor/three/addons/"
+            }
+        }
+    </script>
+    <link rel="modulepreload" href="js/vendor/three/three.module.min.js" />
+    <link rel="modulepreload" href="js/vendor/three/three.core.min.js" />
 </head>
 <body>
 <div class="scroll-progress" id="scrollProgress"></div>
 
 <header class="header">
     <div class="container header__inner">
-        <nav class="nav" id="primaryNav">
+        <a href="#home" class="brand" aria-label="Jahangir Alisoy — back to top">
+            <span class="brand__mark">JA</span>
+            <span class="brand__name">Jahangir Alisoy</span>
+        </a>
+        <nav class="nav" id="primaryNav" aria-label="Primary">
             <span class="nav__indicator" id="navIndicator"></span>
             <a href="#home" data-target="home">Home</a>
             <a href="#about" data-target="about">About</a>
@@ -30,100 +47,140 @@
             <a href="#experience" data-target="experience">Experience</a>
             <a href="#contact" data-target="contact">Contact</a>
         </nav>
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-            <span></span><span></span><span></span>
-        </button>
+        <div class="header__actions">
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme">
+                <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+                <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+            </button>
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primaryNav">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
     </div>
 </header>
 
 <main>
     <section id="home" class="hero">
-        <div class="hero__bg" aria-hidden="true">
-            <span class="glow glow--a"></span>
-            <span class="glow glow--b"></span>
-        </div>
+        <div class="hero__backdrop" aria-hidden="true"></div>
         <div class="container hero__inner">
             <div class="hero__content">
-                <h1 class="hero__name reveal">Jahangir Alisoy</h1>
+                <p class="hero__eyebrow reveal"><span class="pulse-dot"></span>Back-End Developer · Baku, Azerbaijan</p>
+                <h1 class="hero__name reveal">Jahangir <span class="hero__name-accent">Alisoy</span></h1>
                 <p class="hero__tagline reveal"><span id="typewriter"></span><span class="cursor">|</span></p>
                 <p class="hero__desc reveal">Final-year Computer Engineering student building robust, scalable backend systems with Java and Spring Boot.</p>
                 <div class="hero__actions reveal">
-                    <a href="#projects" data-target="projects" class="btn btn--primary">
-                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    <a href="#projects" class="btn btn--primary">
                         View Projects
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                     </a>
-                    <a href="#contact" data-target="contact" class="btn btn--outline">
+                    <a href="#contact" class="btn btn--ghost">
                         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
                         Contact Me
                     </a>
-                    <a href="assets/resume.pdf" download class="btn btn--outline">
+                    <a href="assets/resume.pdf" download class="btn btn--ghost">
                         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                         Download Resume
                     </a>
                 </div>
             </div>
+            <div class="hero__visual" data-hero-scene aria-hidden="true">
+                <canvas class="hero__canvas"></canvas>
+                <div class="hero__fallback">
+                    <span class="hero__fallback-block hero__fallback-block--core"></span>
+                    <span class="hero__fallback-block hero__fallback-block--a"></span>
+                    <span class="hero__fallback-block hero__fallback-block--b"></span>
+                    <span class="hero__fallback-block hero__fallback-block--c"></span>
+                </div>
+                <span class="scene-label" data-scene-label>Spring Boot</span>
+                <span class="scene-label" data-scene-label>Kafka</span>
+                <span class="scene-label" data-scene-label>Redis</span>
+                <span class="scene-label" data-scene-label>PostgreSQL</span>
+            </div>
+        </div>
+        <div class="container">
+            <ul class="highlights">
+                <li class="highlight reveal" data-tilt>
+                    <span class="highlight__value">ABB</span>
+                    <span class="highlight__label">Middle Back-End Developer</span>
+                </li>
+                <li class="highlight reveal" data-tilt>
+                    <span class="highlight__value">10+</span>
+                    <span class="highlight__label">Spring Boot microservices in Shopery</span>
+                </li>
+                <li class="highlight reveal" data-tilt>
+                    <span class="highlight__value">1st</span>
+                    <span class="highlight__label">Place — FinovateBank Hackathon</span>
+                </li>
+                <li class="highlight reveal" data-tilt>
+                    <span class="highlight__value">Əlaçı</span>
+                    <span class="highlight__label">PASHA Holding scholarship</span>
+                </li>
+            </ul>
         </div>
     </section>
 
-    <section id="about" class="about section">
-        <div class="container about__inner">
-            <div class="about__media reveal">
-                <div class="avatar-frame">
-                    <img src="assets/me.jpg" alt="Jahangir Alisoy" class="avatar-photo" />
+    <section id="about" class="section about">
+        <div class="container">
+            <div class="about__grid">
+                <figure class="portrait reveal" data-tilt>
+                    <span class="portrait__plate" aria-hidden="true"></span>
+                    <img src="assets/me.jpg" alt="Jahangir Alisoy" class="portrait__photo" width="460" height="460" />
+                    <figcaption class="portrait__badge">
+                        <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        Baku, Azerbaijan
+                    </figcaption>
+                </figure>
+                <div class="about__content">
+                    <p class="eyebrow reveal">01 — About</p>
+                    <h2 class="section__title reveal">About Me</h2>
+                    <p class="about__bio reveal">Fifth-year Computer Engineering student and backend developer, currently a Middle Back-End Developer at ABB in Baku, Azerbaijan. I specialize in building robust, scalable, and secure applications with Java and Spring Boot.</p>
+                    <p class="about__bio reveal">My experience spans REST APIs, microservices architecture, and relational databases — I care about writing clean, efficient code that solves real problems, and I'm always looking to contribute to impactful projects alongside forward-thinking teams.</p>
                 </div>
             </div>
-            <div class="about__content">
-                <p class="eyebrow reveal">About</p>
-                <h2 class="section__title reveal">About Me</h2>
-                <p class="about__bio reveal">Fifth-year Computer Engineering student and backend developer, currently a Middle Back-End Developer at ABB in Baku, Azerbaijan. I specialize in building robust, scalable, and secure applications with Java and Spring Boot.</p>
-                <p class="about__bio reveal">My experience spans REST APIs, microservices architecture, and relational databases — I care about writing clean, efficient code that solves real problems, and I'm always looking to contribute to impactful projects alongside forward-thinking teams.</p>
-            </div>
-        </div>
 
-        <div class="container">
             <div class="proficiency-grid">
-                <div class="proficiency-card reveal">
-                    <div class="proficiency-card__icon proficiency-card__icon--blue">
+                <article class="proficiency-card reveal" data-tilt>
+                    <span class="icon-tile icon-tile--teal">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-                    </div>
+                    </span>
                     <h3>Backend Development</h3>
                     <p>Designing and building scalable server-side applications and REST APIs.</p>
-                </div>
-                <div class="proficiency-card reveal">
-                    <div class="proficiency-card__icon proficiency-card__icon--orange">
+                </article>
+                <article class="proficiency-card reveal" data-tilt>
+                    <span class="icon-tile icon-tile--amber">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
-                    </div>
+                    </span>
                     <h3>Java</h3>
                     <p>Building robust, object-oriented backend applications with Java.</p>
-                </div>
-                <div class="proficiency-card reveal">
-                    <div class="proficiency-card__icon proficiency-card__icon--green">
+                </article>
+                <article class="proficiency-card reveal" data-tilt>
+                    <span class="icon-tile icon-tile--green">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.89 1.45l8 4A2 2 0 0 1 22 7.24v9.53a2 2 0 0 1-1.11 1.79l-8 4a2 2 0 0 1-1.79 0l-8-4a2 2 0 0 1-1.1-1.8V7.24a2 2 0 0 1 1.11-1.79l8-4a2 2 0 0 1 1.78 0z"></path><polyline points="2.32 6.16 12 11 21.68 6.16"></polyline><line x1="12" y1="22.76" x2="12" y2="11"></line></svg>
-                    </div>
+                    </span>
                     <h3>Spring Boot</h3>
                     <p>Developing production-ready REST APIs and enterprise applications.</p>
-                </div>
-                <div class="proficiency-card reveal">
-                    <div class="proficiency-card__icon proficiency-card__icon--blue">
+                </article>
+                <article class="proficiency-card reveal" data-tilt>
+                    <span class="icon-tile icon-tile--indigo">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
-                    </div>
+                    </span>
                     <h3>Data Layer</h3>
                     <p>PostgreSQL, Redis and Kafka — designing schemas, caching, and event streams.</p>
-                </div>
-                <div class="proficiency-card reveal">
-                    <div class="proficiency-card__icon proficiency-card__icon--violet">
+                </article>
+                <article class="proficiency-card reveal" data-tilt>
+                    <span class="icon-tile icon-tile--teal">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg>
-                    </div>
+                    </span>
                     <h3>Architecture</h3>
                     <p>Microservices, event-driven design, and REST APIs that scale.</p>
-                </div>
-                <div class="proficiency-card reveal">
-                    <div class="proficiency-card__icon proficiency-card__icon--green">
+                </article>
+                <article class="proficiency-card reveal" data-tilt>
+                    <span class="icon-tile icon-tile--indigo">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
-                    </div>
+                    </span>
                     <h3>Tooling &amp; Delivery</h3>
                     <p>Docker, CI/CD pipelines, and Git-driven workflows.</p>
-                </div>
+                </article>
             </div>
 
             <div class="tech-stack">
@@ -131,35 +188,35 @@
                 <div class="tech-stack__groups">
                     <div class="tech-group reveal">
                         <span class="tech-group__label">Languages</span>
-                        <div class="tech-badge-list">
-                            <span class="tech-badge"><span class="tech-badge__dot tech-badge__dot--blue"></span>Java</span>
-                            <span class="tech-badge"><span class="tech-badge__dot tech-badge__dot--blue"></span>SQL</span>
+                        <div class="chip-list">
+                            <span class="chip"><span class="chip__dot chip__dot--teal"></span>Java</span>
+                            <span class="chip"><span class="chip__dot chip__dot--teal"></span>SQL</span>
                         </div>
                     </div>
                     <div class="tech-group reveal">
                         <span class="tech-group__label">Frameworks</span>
-                        <div class="tech-badge-list">
-                            <span class="tech-badge"><span class="tech-badge__dot tech-badge__dot--orange"></span>Spring Boot</span>
-                            <span class="tech-badge"><span class="tech-badge__dot tech-badge__dot--orange"></span>Spring Security</span>
-                            <span class="tech-badge"><span class="tech-badge__dot tech-badge__dot--orange"></span>Hibernate</span>
+                        <div class="chip-list">
+                            <span class="chip"><span class="chip__dot chip__dot--amber"></span>Spring Boot</span>
+                            <span class="chip"><span class="chip__dot chip__dot--amber"></span>Spring Security</span>
+                            <span class="chip"><span class="chip__dot chip__dot--amber"></span>Hibernate</span>
                         </div>
                     </div>
                     <div class="tech-group reveal">
                         <span class="tech-group__label">Data &amp; Messaging</span>
-                        <div class="tech-badge-list">
-                            <span class="tech-badge"><span class="tech-badge__dot tech-badge__dot--violet"></span>PostgreSQL</span>
-                            <span class="tech-badge"><span class="tech-badge__dot tech-badge__dot--violet"></span>Redis</span>
-                            <span class="tech-badge"><span class="tech-badge__dot tech-badge__dot--violet"></span>Apache Kafka</span>
+                        <div class="chip-list">
+                            <span class="chip"><span class="chip__dot chip__dot--indigo"></span>PostgreSQL</span>
+                            <span class="chip"><span class="chip__dot chip__dot--indigo"></span>Redis</span>
+                            <span class="chip"><span class="chip__dot chip__dot--indigo"></span>Apache Kafka</span>
                         </div>
                     </div>
                     <div class="tech-group reveal">
                         <span class="tech-group__label">Infrastructure</span>
-                        <div class="tech-badge-list">
-                            <span class="tech-badge"><span class="tech-badge__dot tech-badge__dot--green"></span>Docker</span>
-                            <span class="tech-badge"><span class="tech-badge__dot tech-badge__dot--green"></span>Kubernetes</span>
-                            <span class="tech-badge"><span class="tech-badge__dot tech-badge__dot--green"></span>Linux</span>
-                            <span class="tech-badge"><span class="tech-badge__dot tech-badge__dot--green"></span>Git</span>
-                            <span class="tech-badge"><span class="tech-badge__dot tech-badge__dot--green"></span>GitHub Actions</span>
+                        <div class="chip-list">
+                            <span class="chip"><span class="chip__dot chip__dot--green"></span>Docker</span>
+                            <span class="chip"><span class="chip__dot chip__dot--green"></span>Kubernetes</span>
+                            <span class="chip"><span class="chip__dot chip__dot--green"></span>Linux</span>
+                            <span class="chip"><span class="chip__dot chip__dot--green"></span>Git</span>
+                            <span class="chip"><span class="chip__dot chip__dot--green"></span>GitHub Actions</span>
                         </div>
                     </div>
                 </div>
@@ -167,33 +224,35 @@
         </div>
     </section>
 
-    <section id="projects" class="projects section">
+    <section id="projects" class="section projects">
         <div class="container">
-            <p class="eyebrow reveal text-center">Projects</p>
-            <h2 class="section__title reveal text-center">The Project I Architected and Developed</h2>
-            <div class="projects__grid">
-                <article class="project-card reveal">
-                    <div class="project-card__media">
-                        <span class="badge badge--featured">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                            Featured
-                        </span>
+            <div class="section-head section-head--center">
+                <p class="eyebrow reveal">02 — Projects</p>
+                <h2 class="section__title reveal">The Project I Architected and Developed</h2>
+            </div>
+            <article class="project reveal">
+                <div class="project__stage">
+                    <div class="device" data-tilt>
+                        <div class="device__bar" aria-hidden="true">
+                            <span class="device__dot"></span><span class="device__dot"></span><span class="device__dot"></span>
+                            <span class="device__address">shopery</span>
+                        </div>
                         <div class="project-gallery">
                             <div class="project-gallery__track">
                                 <div class="project-gallery__slide">
-                                    <img src="assets/shopery-1.png" alt="Shopery — homepage" class="project-card__image" />
+                                    <img src="assets/shopery-1.png" alt="Shopery — homepage" class="project-gallery__image" />
                                 </div>
                                 <div class="project-gallery__slide">
-                                    <img src="assets/shopery-2.png" alt="Shopery — admin dashboard" class="project-card__image" />
+                                    <img src="assets/shopery-2.png" alt="Shopery — admin dashboard" class="project-gallery__image" loading="lazy" />
                                 </div>
                                 <div class="project-gallery__slide">
-                                    <img src="assets/shopery-3.png" alt="Shopery — user cart" class="project-card__image" />
+                                    <img src="assets/shopery-3.png" alt="Shopery — user cart" class="project-gallery__image" loading="lazy" />
                                 </div>
                                 <div class="project-gallery__slide">
-                                    <img src="assets/shopery-4.png" alt="Shopery — user profile" class="project-card__image" />
+                                    <img src="assets/shopery-4.png" alt="Shopery — user profile" class="project-gallery__image" loading="lazy" />
                                 </div>
                                 <div class="project-gallery__slide">
-                                    <img src="assets/shopery-5.png" alt="Shopery — stripe checkout integration" class="project-card__image" />
+                                    <img src="assets/shopery-5.png" alt="Shopery — stripe checkout integration" class="project-gallery__image" loading="lazy" />
                                 </div>
                             </div>
                             <button class="project-gallery__nav project-gallery__nav--prev" type="button" aria-label="Previous image">
@@ -205,190 +264,262 @@
                             <div class="project-gallery__dots"></div>
                         </div>
                     </div>
-                    <div class="project-card__body">
-                        <h3>Shopery</h3>
-                        <p>Built with a small team as a real multivendor marketplace, not a tutorial clone — split across a dedicated GitHub organization with a separate repository per service. I owned the backend and infrastructure end to end: 10+ independent Spring Boot microservices (core, payments, orders, blog, notifications, AI, and more), Kafka decoupling notifications and order events from the request path, Redis backing verification codes and rate-limiting, and Docker images built and published automatically into a self-managed Kubernetes cluster with readiness/liveness probes across every service. CI/CD is fully automated end-to-end — every merge builds, deploys, and verifies its own rollout — backed by a GitOps repo where changing one manifest redeploys exactly the right service.</p>
-                        <div class="tag-list">
-                            <span class="tag">Java</span>
-                            <span class="tag">Spring Boot</span>
-                            <span class="tag">PostgreSQL</span>
-                            <span class="tag">Kafka</span>
-                            <span class="tag">Redis</span>
-                            <span class="tag">Docker</span>
-                            <span class="tag">Kubernetes</span>
-                            <span class="tag">CI/CD</span>
-                        </div>
+                </div>
+                <div class="project__body">
+                    <span class="badge badge--featured">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                        Featured
+                    </span>
+                    <h3 class="project__title">Shopery</h3>
+                    <p class="project__desc">Built with a small team as a real multivendor marketplace, not a tutorial clone — split across a dedicated GitHub organization with a separate repository per service. I owned the backend and infrastructure end to end: 10+ independent Spring Boot microservices (core, payments, orders, blog, notifications, AI, and more), Kafka decoupling notifications and order events from the request path, Redis backing verification codes and rate-limiting, and Docker images built and published automatically into a self-managed Kubernetes cluster with readiness/liveness probes across every service. CI/CD is fully automated end-to-end — every merge builds, deploys, and verifies its own rollout — backed by a GitOps repo where changing one manifest redeploys exactly the right service.</p>
+                    <div class="tag-list">
+                        <span class="tag">Java</span>
+                        <span class="tag">Spring Boot</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">Kafka</span>
+                        <span class="tag">Redis</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">Kubernetes</span>
+                        <span class="tag">CI/CD</span>
                     </div>
-                    <div class="project-card__footer">
-                        <a class="btn btn--outline btn--sm" href="https://github.com/shopery-app/shopery-core-ms" target="_blank" rel="noopener">
+                    <div class="project__actions">
+                        <a class="btn btn--primary btn--sm" href="https://github.com/shopery-app/shopery-core-ms" target="_blank" rel="noopener">
                             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
                             Code
                         </a>
-                        <a class="btn btn--outline btn--sm" href="https://github.com/shopery-app" target="_blank" rel="noopener">
+                        <a class="btn btn--ghost btn--sm" href="https://github.com/shopery-app" target="_blank" rel="noopener">
                             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                             Org
                         </a>
                     </div>
-                </article>
-            </div>
+                </div>
+            </article>
         </div>
     </section>
 
-    <section id="experience" class="experience section">
+    <section id="experience" class="section experience">
         <div class="container">
-            <p class="eyebrow reveal text-center">Experience</p>
-            <h2 class="section__title reveal text-center">Education &amp; Experience</h2>
+            <div class="section-head section-head--center">
+                <p class="eyebrow reveal">03 — Experience</p>
+                <h2 class="section__title reveal">Education &amp; Experience</h2>
+            </div>
 
-            <div class="edu-exp-grid">
-                <div class="edu-exp-col reveal">
-                    <div class="edu-exp-col__heading">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"></path><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"></path></svg>
-                        Education
-                    </div>
-                    <div class="entry-card">
-                        <span class="entry-card__period">Aug 2022 — Jul 2027</span>
-                        <h3 class="entry-card__title">Bachelor's Degree, Computer Engineering</h3>
-                        <a class="entry-card__org" href="https://bhos.edu.az/en" target="_blank">Baku Higher Oil School</a>
-                    </div>
-                    <div class="entry-card">
-                        <span class="entry-card__period">Nov 2024 — Mar 2025</span>
-                        <h3 class="entry-card__title">Backend Development, Software Development</h3>
-                        <a class="entry-card__org" href="https://abbtech.az/" target="_blank">ABB Tech Academy</a>
-                        <ul class="entry-card__list">
-                            <li>Completed with Honors — Backend Track 7 (Java)</li>
-                        </ul>
-                        <div class="tag-list">
-                            <span class="tag">Java</span>
-                            <span class="tag">Spring Boot</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="edu-exp-col reveal">
-                    <div class="edu-exp-col__heading">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            <div class="timeline-grid">
+                <div class="timeline reveal">
+                    <h3 class="timeline__heading">
+                        <span class="icon-tile icon-tile--teal icon-tile--sm">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                        </span>
                         Experience
-                    </div>
-                    <div class="entry-card">
-                        <span class="entry-card__period">Jun 2025 — Present</span>
-                        <h3 class="entry-card__title">Back-End Developer</h3>
-                        <a class="entry-card__org" href="https://abb-bank.az/" target="_blank">ABB · Baku, Azerbaijan</a>
-                        <ul class="entry-card__list entry-card__list--roles">
-                            <li><strong>Middle Back-End Developer</strong> — Jul 2026 – Present</li>
-                            <li><strong>Junior Back-End Developer</strong> — Oct 2025 – Jul 2026</li>
-                            <li><strong>Intern, Back-End Developer</strong> — Jun 2025 – Oct 2025</li>
-                        </ul>
-                        <div class="tag-list">
-                            <span class="tag">Java</span>
-                            <span class="tag">Spring Boot</span>
-                            <span class="tag">REST APIs</span>
-                        </div>
-                    </div>
-                    <div class="entry-card">
-                        <span class="entry-card__period">Jun 2024 — Jul 2024</span>
-                        <h3 class="entry-card__title">Intern — Hardware Developer</h3>
-                        <a class="entry-card__org" href="https://isi.az/en/" target="_blank">Institute of Control Systems · Baku, Azerbaijan</a>
-                        <ul class="entry-card__list">
-                            <li>Applied computer hardware fundamentals in a collaborative engineering team environment.</li>
-                        </ul>
-                        <div class="tag-list">
-                            <span class="tag">Team Collaboration</span>
-                            <span class="tag">Computer Hardware</span>
-                        </div>
-                    </div>
+                    </h3>
+                    <ol class="timeline__list">
+                        <li class="timeline__item timeline__item--current">
+                            <article class="entry-card">
+                                <span class="entry-card__period">Jun 2025 — Present</span>
+                                <h4 class="entry-card__title">Back-End Developer</h4>
+                                <a class="entry-card__org" href="https://abb-bank.az/" target="_blank" rel="noopener">ABB · Baku, Azerbaijan</a>
+                                <ol class="role-steps">
+                                    <li class="role-steps__item"><strong>Middle Back-End Developer</strong><span>Jul 2026 – Present</span></li>
+                                    <li class="role-steps__item"><strong>Junior Back-End Developer</strong><span>Oct 2025 – Jul 2026</span></li>
+                                    <li class="role-steps__item"><strong>Intern, Back-End Developer</strong><span>Jun 2025 – Oct 2025</span></li>
+                                </ol>
+                                <div class="tag-list">
+                                    <span class="tag">Java</span>
+                                    <span class="tag">Spring Boot</span>
+                                    <span class="tag">REST APIs</span>
+                                </div>
+                            </article>
+                        </li>
+                        <li class="timeline__item">
+                            <article class="entry-card">
+                                <span class="entry-card__period">Jun 2024 — Jul 2024</span>
+                                <h4 class="entry-card__title">Intern — Hardware Developer</h4>
+                                <a class="entry-card__org" href="https://isi.az/en/" target="_blank" rel="noopener">Institute of Control Systems · Baku, Azerbaijan</a>
+                                <ul class="entry-card__list">
+                                    <li>Applied computer hardware fundamentals in a collaborative engineering team environment.</li>
+                                </ul>
+                                <div class="tag-list">
+                                    <span class="tag">Team Collaboration</span>
+                                    <span class="tag">Computer Hardware</span>
+                                </div>
+                            </article>
+                        </li>
+                    </ol>
                 </div>
-            </div>
-
-            <div class="honor-card reveal">
-                <div class="honor-card__media">
-                    <img src="assets/reward.jpeg" alt="FinovateBank Hackathon award" class="honor-card__photo" />
-                </div>
-                <div class="honor-card__body">
-                    <div class="honor-card__heading">
-<span class="honor-card__icon">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
-</span>
-                        <div>
-                            <h3>1st Place — FinovateBank Hackathon</h3>
-                            <p class="honor-card__meta">Baku Higher Oil School &amp; Bank Respublika · Oct 2025</p>
-                        </div>
-                    </div>
-                    <p class="honor-card__desc">Secured 1st place among 12 selected teams from 109 applicants. Our team, TECHBOSS, built a gamified growth platform for SMEs with AI-driven guidance to boost business growth and customer engagement in banking — awarded a 3,000 AZN prize.</p>
-                </div>
-            </div>
-
-            <div class="honor-card honor-card--showcase reveal">
-                <div class="showcase" data-showcase>
-                    <div class="showcase__stage">
-                        <section class="showcase__track" tabindex="0" aria-label="Əlaçı Scholarship Program photos">
-                            <figure class="showcase__slide">
-                                <img src="assets/elachi_logo.jpg" alt="Əlaçı Scholarship Program Logo" class="showcase__image" loading="lazy" decoding="async" />
-                            </figure>
-                            <figure class="showcase__slide">
-                                <img src="assets/elachi-pasha-holding-photo.jpg" alt="Əlaçı Scholarship Program Logo" class="showcase__image" loading="lazy" decoding="async" />
-                            </figure>
-                        </section>
-                        <button class="icon-button showcase__nav showcase__nav--prev" type="button" aria-label="Previous photo">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                        </button>
-                        <button class="icon-button showcase__nav showcase__nav--next" type="button" aria-label="Next photo">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                        </button>
-                        <button class="icon-button showcase__expand" type="button" aria-label="View photo in full screen">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-                        </button>
-                    </div>
-                    <div class="showcase__bar" aria-hidden="true">
-                        <p class="showcase__caption"></p>
-                        <span class="showcase__counter"></span>
-                    </div>
-                    <div class="showcase__thumbs"></div>
-                    <dialog class="lightbox" aria-label="Əlaçı Scholarship Program photos">
-                        <span class="lightbox__counter" aria-hidden="true"></span>
-                        <button class="icon-button lightbox__close" type="button" aria-label="Close full screen view">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                        </button>
-                        <figure class="lightbox__figure">
-                            <figcaption class="lightbox__caption"></figcaption>
-                        </figure>
-                        <button class="icon-button lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photo">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                        </button>
-                        <button class="icon-button lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                        </button>
-                    </dialog>
-                </div>
-                <div class="honor-card__body">
-                    <div class="honor-card__heading">
-                        <span class="honor-card__icon">
+                <div class="timeline reveal">
+                    <h3 class="timeline__heading">
+                        <span class="icon-tile icon-tile--indigo icon-tile--sm">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"></path><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"></path></svg>
                         </span>
-                        <div>
-                            <h3>Recipient — “Əlaçı” Scholarship Program</h3>
-                            <p class="honor-card__meta">PASHA Holding</p>
+                        Education
+                    </h3>
+                    <ol class="timeline__list">
+                        <li class="timeline__item timeline__item--current">
+                            <article class="entry-card">
+                                <span class="entry-card__period">Aug 2022 — Jul 2027</span>
+                                <h4 class="entry-card__title">Bachelor's Degree, Computer Engineering</h4>
+                                <a class="entry-card__org" href="https://bhos.edu.az/en" target="_blank" rel="noopener">Baku Higher Oil School</a>
+                            </article>
+                        </li>
+                        <li class="timeline__item">
+                            <article class="entry-card">
+                                <span class="entry-card__period">Nov 2024 — Mar 2025</span>
+                                <h4 class="entry-card__title">Backend Development, Software Development</h4>
+                                <a class="entry-card__org" href="https://abbtech.az/" target="_blank" rel="noopener">ABB Tech Academy</a>
+                                <ul class="entry-card__list">
+                                    <li>Completed with Honors — Backend Track 7 (Java)</li>
+                                </ul>
+                                <div class="tag-list">
+                                    <span class="tag">Java</span>
+                                    <span class="tag">Spring Boot</span>
+                                </div>
+                            </article>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="section-head section-head--center honors__head">
+                <p class="eyebrow reveal">Achievements</p>
+                <h3 class="honors__title reveal">Honors &amp; Awards</h3>
+            </div>
+
+            <div class="honors">
+                <article class="honor-card reveal">
+                    <div class="showcase" data-showcase>
+                        <div class="showcase__stage">
+                            <section class="showcase__track" tabindex="0" aria-label="FinovateBank Hackathon photo">
+                                <figure class="showcase__slide">
+                                    <img src="assets/reward.jpeg" alt="FinovateBank Hackathon award" class="showcase__image" loading="lazy" decoding="async" />
+                                </figure>
+                            </section>
+                            <button class="icon-button showcase__nav showcase__nav--prev" type="button" aria-label="Previous photo">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            </button>
+                            <button class="icon-button showcase__nav showcase__nav--next" type="button" aria-label="Next photo">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </button>
+                            <button class="icon-button showcase__expand" type="button" aria-label="View photo in full screen">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                            </button>
+                            <div class="showcase__bar" aria-hidden="true">
+                                <p class="showcase__caption"></p>
+                                <span class="showcase__counter"></span>
+                            </div>
+                        </div>
+                        <div class="showcase__thumbs"></div>
+                        <dialog class="lightbox" aria-label="FinovateBank Hackathon photo">
+                            <span class="lightbox__counter" aria-hidden="true"></span>
+                            <button class="icon-button lightbox__close" type="button" aria-label="Close full screen view">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                            </button>
+                            <figure class="lightbox__figure">
+                                <figcaption class="lightbox__caption"></figcaption>
+                            </figure>
+                            <button class="icon-button lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photo">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            </button>
+                            <button class="icon-button lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </button>
+                        </dialog>
+                    </div>
+                    <div class="honor-card__body">
+                        <div class="honor-card__heading">
+                            <span class="icon-tile icon-tile--amber">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                            </span>
+                            <div>
+                                <h4 class="honor-card__title">1st Place — FinovateBank Hackathon</h4>
+                                <p class="honor-card__meta">Baku Higher Oil School &amp; Bank Respublika · Oct 2025</p>
+                            </div>
+                        </div>
+                        <p class="honor-card__desc">Secured 1st place among 12 selected teams from 109 applicants. Our team, TECHBOSS, built a gamified growth platform for SMEs with AI-driven guidance to boost business growth and customer engagement in banking — awarded a 3,000 AZN prize.</p>
+                    </div>
+                </article>
+
+                <article class="honor-card reveal">
+                    <div class="showcase" data-showcase>
+                        <div class="showcase__stage">
+                            <section class="showcase__track" tabindex="0" aria-label="Əlaçı Scholarship Program photos">
+                                <figure class="showcase__slide">
+                                    <img src="assets/elachi_logo.jpg" alt="Əlaçı Scholarship Program Logo" class="showcase__image" loading="lazy" decoding="async" />
+                                </figure>
+                                <figure class="showcase__slide">
+                                    <img src="assets/elachi-pasha-holding-photo.jpg" alt="Əlaçı Scholarship Program Logo" class="showcase__image" loading="lazy" decoding="async" />
+                                </figure>
+                            </section>
+                            <button class="icon-button showcase__nav showcase__nav--prev" type="button" aria-label="Previous photo">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            </button>
+                            <button class="icon-button showcase__nav showcase__nav--next" type="button" aria-label="Next photo">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </button>
+                            <button class="icon-button showcase__expand" type="button" aria-label="View photo in full screen">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                            </button>
+                            <div class="showcase__bar" aria-hidden="true">
+                                <p class="showcase__caption"></p>
+                                <span class="showcase__counter"></span>
+                            </div>
+                        </div>
+                        <div class="showcase__thumbs"></div>
+                        <dialog class="lightbox" aria-label="Əlaçı Scholarship Program photos">
+                            <span class="lightbox__counter" aria-hidden="true"></span>
+                            <button class="icon-button lightbox__close" type="button" aria-label="Close full screen view">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                            </button>
+                            <figure class="lightbox__figure">
+                                <figcaption class="lightbox__caption"></figcaption>
+                            </figure>
+                            <button class="icon-button lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photo">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            </button>
+                            <button class="icon-button lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </button>
+                        </dialog>
+                    </div>
+                    <div class="honor-card__body">
+                        <div class="honor-card__heading">
+                            <span class="icon-tile icon-tile--amber">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"></path><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"></path></svg>
+                            </span>
+                            <div>
+                                <h4 class="honor-card__title">Recipient — “Əlaçı” Scholarship Program</h4>
+                                <p class="honor-card__meta">PASHA Holding</p>
+                            </div>
+                        </div>
+                        <p class="honor-card__desc">Selected for PASHA Holding's “Əlaçı” Scholarship Program — a one-year program that each year chooses around 100 talented 3rd- and 4th-year undergraduates from thousands of applicants across Azerbaijan. Grateful for the opportunity to keep learning, gain new experience, and work toward even greater achievements.</p>
+                        <div class="honor-card__footer">
+                            <a class="btn btn--ghost btn--sm" href="https://elachi.az" target="_blank" rel="noopener">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                elachi.az
+                            </a>
                         </div>
                     </div>
-                    <p class="honor-card__desc">Selected for PASHA Holding's “Əlaçı” Scholarship Program — a one-year program that each year chooses around 100 talented 3rd- and 4th-year undergraduates from thousands of applicants across Azerbaijan. Grateful for the opportunity to keep learning, gain new experience, and work toward even greater achievements.</p>
-                    <div class="honor-card__footer">
-                        <a class="btn btn--outline btn--sm" href="https://elachi.az" target="_blank" rel="noopener">
-                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                            elachi.az
-                        </a>
-                    </div>
-                </div>
+                </article>
             </div>
 
             <div class="resume-card reveal">
-                <div class="resume-card__icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                <div class="resume-card__doc" aria-hidden="true">
+                    <span class="resume-card__sheet resume-card__sheet--back"></span>
+                    <span class="resume-card__sheet resume-card__sheet--mid"></span>
+                    <span class="resume-card__sheet resume-card__sheet--front">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                    </span>
                 </div>
                 <div class="resume-card__info">
                     <h3>jahangir_alisoy_resume</h3>
                     <p>
-                        <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                        Last updated: September 2026
-                        <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="12" x2="2" y2="12"></line><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
-                        1.2MB
+                        <span class="resume-card__meta">
+                            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            Last updated: September 2026
+                        </span>
+                        <span class="resume-card__meta">
+                            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="12" x2="2" y2="12"></line><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+                            1.2MB
+                        </span>
                     </p>
                 </div>
                 <div class="resume-card__actions">
@@ -396,7 +527,7 @@
                         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                         Download Resume
                     </a>
-                    <a class="btn btn--outline btn--sm" href="assets/resume.pdf" target="_blank">
+                    <a class="btn btn--ghost btn--sm" href="assets/resume.pdf" target="_blank" rel="noopener">
                         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                         View Resume
                     </a>
@@ -405,44 +536,50 @@
         </div>
     </section>
 
-    <section id="contact" class="contact section">
-        <div class="container contact__inner">
-            <p class="eyebrow reveal text-center">Contact</p>
-            <h2 class="section__title reveal text-center">Let's Build Something Great Together</h2>
-            <p class="contact__lead reveal">Have a role, project, or idea in mind? I would love to hear from you!</p>
-            <a class="contact__email reveal" href="mailto:jahangir.alisoy@gmail.com">jahangir.alisoy@gmail.com</a>
-            <div class="contact__links reveal">
-                <a href="https://github.com/jahangir-alisoy" target="_blank" rel="noopener">
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                    GitHub
+    <section id="contact" class="section contact">
+        <div class="container">
+            <div class="contact-panel reveal">
+                <p class="eyebrow">04 — Contact</p>
+                <h2 class="section__title">Let's Build Something Great Together</h2>
+                <p class="contact-panel__lead">Have a role, project, or idea in mind? I would love to hear from you!</p>
+                <a class="contact-panel__email" href="mailto:jahangir.alisoy@gmail.com">
+                    jahangir.alisoy@gmail.com
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
                 </a>
-                <a href="https://www.linkedin.com/in/jahangiraze/" target="_blank" rel="noopener">
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                    LinkedIn
-                </a>
+                <div class="contact-panel__links">
+                    <a class="btn btn--ghost" href="https://github.com/jahangir-alisoy" target="_blank" rel="noopener">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                        GitHub
+                    </a>
+                    <a class="btn btn--ghost" href="https://www.linkedin.com/in/jahangiraze/" target="_blank" rel="noopener">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        LinkedIn
+                    </a>
+                </div>
             </div>
         </div>
     </section>
 </main>
 
 <footer class="footer">
-    <div class="container footer__bottom">
+    <div class="container footer__inner">
         <span>© <span id="year"></span> Jahangir Alisoy. Built with care.</span>
     </div>
 </footer>
-<button id="backToTop" class="back-to-top" aria-label="Back to top">
+<button id="backToTop" class="back-to-top" type="button" aria-label="Back to top">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
 </button>
 
+<script src="js/themeToggle.js" defer></script>
 <script src="js/scrollProgress.js" defer></script>
 <script src="js/revealOnScroll.js" defer></script>
 <script src="js/navActive.js" defer></script>
 <script src="js/typewriter.js" defer></script>
-<script src="js/statusTerminal.js" defer></script>
-<script src="js/heroTilt.js" defer></script>
+<script src="js/tilt.js" defer></script>
 <script src="js/backToTop.js" defer></script>
 <script src="js/projectGallery.js" defer></script>
 <script src="js/showcaseGallery.js" defer></script>
 <script src="js/main.js" defer></script>
+<script type="module" src="js/scene/heroScene.js"></script>
 </body>
 </html>

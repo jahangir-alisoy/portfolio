@@ -11,7 +11,7 @@
   elements.forEach(function (el) {
     var parent = el.parentElement;
     var count = siblingCounts.get(parent) || 0;
-    el.dataset.revealDelay = count * 70;
+    el.style.setProperty('--reveal-delay', count * 70 + 'ms');
     siblingCounts.set(parent, count + 1);
   });
 
@@ -19,11 +19,10 @@
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
       var el = entry.target;
-      el.style.transitionDelay = (el.dataset.revealDelay || 0) + 'ms';
       el.classList.add('is-visible');
       observer.unobserve(el);
     });
-  }, { threshold: 0.2, rootMargin: '0px 0px -10% 0px' });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
 
   elements.forEach(function (el) { observer.observe(el); });
 })();

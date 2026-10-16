@@ -5,7 +5,8 @@ open it and it works.
 
 ## Run it
 
-Double-click `index.html`, or for the best experience serve it locally:
+Serve it locally (the 3D hero uses ES modules, which browsers block when
+`index.html` is opened straight from disk):
 
 ```
 npx serve .
@@ -25,27 +26,41 @@ then open `http://localhost:8000` (or whatever port your tool prints).
 index.html            All page content and section markup
 css/
   reset.css            Minimal modern CSS reset
-  variables.css         Design tokens (color, type, spacing)
+  variables.css         Design tokens for the dark and light themes (color, depth, 3D scene)
   base.css              Global typography, buttons, layout primitives
   layout.css            Section-level layout (grids, header, hero)
-  components.css         Cards, badges, status terminal, tags, nav
-  animations.css          Reveal-on-scroll states, reduced-motion overrides
+  components.css         Cards, chips, timeline, galleries, glass surfaces, 3D tilt
+  animations.css          Reveal-on-scroll states, theme cross-fade, reduced-motion overrides
   responsive.css          Mobile/tablet breakpoints
 js/
+  themeInit.js            Applies the saved or system theme before first paint
+  themeToggle.js          Dark/light switch, remembers the choice in localStorage
   scrollProgress.js       Fills the top progress bar as you scroll the page
   revealOnScroll.js        Fades/slides sections in as they enter the viewport
-  navActive.js             Tracks the active section and slides the nav underline to it
+  navActive.js             Tracks the active section and slides the nav pill to it
   typewriter.js            Types/deletes the rotating hero tagline
-  statusTerminal.js         Jitters the hero "status.sh" widget's live-looking metrics
-  heroTilt.js               Subtle cursor tilt on the hero status card
-  main.js                   Mobile nav toggle, footer year, header scroll state
+  tilt.js                  Subtle cursor tilt and glare on cards marked with data-tilt
+  backToTop.js             Floating back-to-top button
+  projectGallery.js        Project screenshot carousel
+  showcaseGallery.js       Honors photo showcase with full-screen lightbox
+  main.js                  Mobile nav toggle, footer year, header scroll state
+  scene/                   Three.js hero scene (ES modules)
+    heroScene.js            Wires everything together, pauses when off-screen or hidden
+    stage.js                Renderer, camera, lights and soft floor shadows
+    serviceMesh.js          The service cluster: core, nodes, links and travelling packets
+    sceneLabels.js          Keeps the HTML tech labels pinned to their 3D nodes
+    scenePalette.js         Reads scene colors from CSS tokens, cross-fades on theme change
+    pointerParallax.js      Gentle pointer-driven parallax
+    animationLoop.js        requestAnimationFrame loop
+    frameBudget.js          Falls back to a still frame on devices that cannot keep up
+  vendor/three/            Three.js r186 (MIT), served locally
 assets/
-  favicon.svg
+  favicon.svg, photos, project screenshots, resume.pdf
 ```
 
 Every JS file is self-contained and only touches its own piece of the page —
-delete or rework any single effect without touching the others. Everything
-is vanilla JS/CSS, no CDN dependency, so nothing breaks offline.
+delete or rework any single effect without touching the others. Three.js is
+vendored under `js/vendor/three`, so the site has no JS CDN dependency.
 
 ## Personalize this
 
@@ -75,16 +90,16 @@ Already filled in with real, verifiable content: the Shopery project card
 
 ## What's animated
 
-- Top progress bar that fills as you scroll the page
-- Nav underline that slides to whichever section is active (scroll-driven,
-  via IntersectionObserver)
-- Typewriter effect cycling through a few taglines in the hero
-- The hero "status.sh" card updates its latency numbers and requests/sec
-  every couple of seconds, and a subtle cursor-tilt on that card
-- Sections and cards fade/slide in as they scroll into view, with a light
-  stagger across siblings
+- A Three.js hero scene: a slowly rotating cluster of service blocks around a
+  core, linked by lines with small packets travelling along them, soft floor
+  shadows, and pointer parallax. It pauses when scrolled off-screen or when the
+  tab is hidden, and settles into a still frame on slow devices
+- Dark and light themes with a smooth cross-fade, including the 3D scene;
+  defaults to the system preference until a choice is saved
+- Cards with layered depth that tilt slightly toward the cursor
+- Top progress bar, sliding nav pill, typewriter tagline, scroll reveals
 - All of it respects `prefers-reduced-motion` — animations settle to their
-  end state instantly for anyone with that preference on
+  end state and the 3D scene renders a single still frame
 
 No `.git` folder is included — this is just the file tree, ready for you to
 `git init` yourself.
