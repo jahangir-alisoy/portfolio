@@ -5,7 +5,8 @@ open it and it works.
 
 ## Run it
 
-Double-click `index.html`, or for the best experience serve it locally:
+Serve it locally (the 3D hero uses ES modules, which browsers block when
+`index.html` is opened straight from disk):
 
 ```
 npx serve .
