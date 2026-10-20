@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jahangir Alisoy Resume</title>
+<style>
+@font-face { font-family: 'Gelasio'; font-weight: 400; src: url('fonts/Gelasio-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Gelasio'; font-weight: 700; src: url('fonts/Gelasio-Bold.ttf') format('truetype'); }
+
+@page { size: A4; margin: 0; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  font-family: 'Gelasio', Georgia, serif;
+  font-size: 10.5pt;
+  line-height: 15pt;
+  color: #000;
+}
+
+a { color: inherit; text-decoration: underline; text-underline-offset: 1.5pt; text-decoration-thickness: 0.6pt; }
+
+.page {
+  width: 595.5pt;
+  height: 842.25pt;
+  padding: 42.25pt 42pt 0;
+  page-break-after: always;
+  overflow: hidden;
+}
+
+.page:last-child { page-break-after: auto; }
+
+.header { text-align: center; border-bottom: 1.5pt solid #000; padding-bottom: 11.25pt; }
+
+.name {
+  font-size: 27.35pt;
+  line-height: 34pt;
+  font-weight: 700;
+  letter-spacing: 2.03pt;
+  text-transform: uppercase;
+}
+
+.title { font-size: 11.34pt; line-height: 18pt; margin-top: -0.5pt; }
+
+.contact { font-size: 9.37pt; line-height: 14pt; margin-top: 3.5pt; }
+
+.contact a, .contact .item { white-space: nowrap; }
+
+.contact .sep { padding: 0 7.3pt; }
+
+.section { margin-top: 13.25pt; }
+
+.section--skills { margin-top: 0; }
+
+.section--projects { margin-top: 7.25pt; }
+
+.section--education,
+.section--languages { margin-top: 11.75pt; }
+
+.section--certifications { margin-top: 12.25pt; }
+
+.section--about { margin-top: 13.5pt; }
+
+.section--experience { margin-top: 13.75pt; }
+
+.section--achievements { margin-top: 15.5pt; }
+
+.section-title {
+  font-size: 9.3pt;
+  line-height: 12pt;
+  font-weight: 700;
+  letter-spacing: 2.25pt;
+  text-transform: uppercase;
+  border-bottom: 0.75pt solid #000;
+  padding-bottom: 2.25pt;
+  margin-bottom: 6.5pt;
+}
+
+.row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12pt; }
+
+.date { font-size: 9.4pt; line-height: 14pt; white-space: nowrap; }
+
+.org { font-size: 12.4pt; line-height: 17pt; font-weight: 700; margin-top: 8.75pt; }
+
+.role { padding-left: 14pt; margin-top: 1pt; }
+
+.role + .role { margin-top: 5.75pt; }
+
+.role ul { margin-top: 1.25pt; }
+
+.role-title { font-size: 10.5pt; line-height: 17pt; font-weight: 700; }
+
+.entry { margin-top: 3pt; }
+
+.entry + .entry { margin-top: 6.5pt; }
+
+.role + .entry { margin-top: 7.5pt; }
+
+.section > ul { margin-top: 2.75pt; }
+
+.entry-title { font-size: 11.25pt; line-height: 17pt; }
+
+.entry-title b, .skill b { font-weight: 700; }
+
+.plain { font-size: 11.25pt; line-height: 18.75pt; }
+
+ul { list-style: none; margin-top: 2pt; }
+
+li { position: relative; padding-left: 13.25pt; }
+
+li + li { margin-top: 3pt; }
+
+li::before { content: '–'; position: absolute; left: 0; }
+
+.skill { line-height: 19.5pt; }
+
+.lang { line-height: 19.5pt; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header class="header">
+    <h1 class="name">Jahangir Alisoy</h1>
+    <p class="title">Backend Developer — Java &amp; Spring Boot</p>
+    <p class="contact"><span class="item">+994 51 536 25 75</span><span class="sep">·</span><a href="mailto:jahangir.alisoy@gmail.com">jahangir.alisoy@gmail.com</a><span class="sep">·</span><a href="https://linkedin.com/in/jahangiraze">linkedin.com/in/jahangiraze</a><span class="sep">·</span><a href="https://www.jahangiralisoy.com">www.jahangiralisoy.com</a></p>
+  </header>
+
+  <section class="section section--about">
+    <h2 class="section-title">About Me</h2>
+    <p>I am a motivated and detail-oriented computer engineering student in my final-year, with a strong focus on backend development. I specialize in building robust, scalable, and secure applications using Java and Spring Boot. My experience spans working with RESTful APIs, microservices architecture, and relational databases, and I am passionate about writing clean, efficient code that solves real-world problems.</p>
+  </section>
+
+  <section class="section section--experience">
+    <h2 class="section-title">Experience</h2>
+    <p class="org">International Bank of Azerbaijan</p>
+    <div class="role">
+      <div class="row"><p class="role-title">Middle Backend Developer</p><span class="date">Jul 2026 – Present</span></div>
+      <ul>
+        <li>Design and own new services and modules across the microservices architecture, translating business requirements into technical solutions.</li>
+        <li>Lead root-cause investigation on critical production issues and drive fixes to ensure system continuity.</li>
+      </ul>
+    </div>
+    <div class="role">
+      <div class="row"><p class="role-title">Junior Backend Developer</p><span class="date">Oct 2025 – Jul 2026</span></div>
+      <ul>
+        <li>Built REST APIs and services in Java/Spring; introduced Kafka event-driven messaging, Redis caching, and Camunda BPM workflow orchestration.</li>
+      </ul>
+    </div>
+    <div class="role">
+      <div class="row"><p class="role-title">Intern — Backend Developer</p><span class="date">Jun 2025 – Oct 2025</span></div>
+      <ul>
+        <li>Contributed to RESTful APIs and Feign-based service integration in an Agile team.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="row"><p class="entry-title"><b>Institute of Control Systems</b> — Help Desk Intern</p><span class="date">Jun 2024 – Jul 2024</span></div>
+      <ul>
+        <li>Diagnosed hardware and network issues and supported software installation for end users.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--education">
+    <h2 class="section-title">Education</h2>
+    <div class="row plain"><p>Bachelor of Computer Engineering — Baku Higher Oil School (GPA 3.7/4.0)</p><span class="date">Aug 2022 – Jul 2027</span></div>
+    <div class="row plain"><p>Java/Spring Back-End Development — ABB Tech Academy</p><span class="date">Nov 2024 – Mar 2025</span></div>
+  </section>
+
+  <section class="section section--projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="row"><p class="entry-title"><b>Shopery</b> — Multi-Vendor Marketplace Platform</p><a class="date" href="https://github.com/orgs/shopery-app">github.com/orgs/shopery-app</a></div>
+    <ul>
+      <li>Own the backend and infrastructure for a real multi-vendor marketplace: 10+ Spring Boot microservices (core, payments, orders, notifications, AI) in a dedicated GitHub org.</li>
+      <li>Used Kafka to decouple notifications and order events from the request path, and Redis for verification codes and rate-limiting.</li>
+      <li>Automated Docker builds into a self-managed Kubernetes cluster with readiness/liveness probes; CI/CD builds, deploys, and verifies every merge through a GitOps repo.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="page">
+  <section class="section section--skills">
+    <h2 class="section-title">Skills</h2>
+    <p class="skill"><b>Programming Languages:</b> Java, SQL</p>
+    <p class="skill"><b>Frameworks &amp; Data:</b> Spring Boot, Spring Cloud, Hibernate/JPA, PostgreSQL, Redis</p>
+    <p class="skill"><b>Architecture &amp; DevOps:</b> Microservices, Apache Kafka, Open Feign, Docker, Kubernetes, CI/CD, GitOps</p>
+    <p class="skill"><b>Tools &amp; Testing:</b> Git, JUnit, Mockito, Camunda BPM, JWT</p>
+  </section>
+
+  <section class="section section--hackathons">
+    <h2 class="section-title">Hackathons</h2>
+    <div class="entry">
+      <div class="row"><p class="entry-title"><b>CulTech Hackathon</b> — 2nd Place</p><span class="date">Oct 2026</span></div>
+      <ul>
+        <li>Placed 2nd among 11 teams and was selected for the CulTech Incubation Program; organized by SUP.VC with the support of the Ministry of Culture of the Republic of Azerbaijan and Yaradıcı Mərkəz.</li>
+        <li>Built a cultural experiences platform with the team Naxış, connecting people with cinemas, theaters, museums, festivals, and workshops through discounted tickets, curated bundles, and a loyalty program.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="row"><p class="entry-title"><b>FinovateBank Hackathon</b> — 1st Place</p><span class="date">Oct 2025</span></div>
+      <ul>
+        <li>Secured 1st place among 12 selected teams from 109 applicants at the FinovateBank Hackathon, organized by Baku Higher Oil School in partnership with Bank Respublika.</li>
+        <li>Built a gamified SME growth platform with the team TECHBOSS, integrating AI-driven guidance for business growth and customer engagement in banking; awarded a 3,000 AZN prize.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--achievements">
+    <h2 class="section-title">Achievements</h2>
+    <div class="entry">
+      <p class="entry-title"><b>TEKNOFEST Finalist</b> — Financial Technologies Competition, Şanlıurfa, 2026</p>
+      <ul>
+        <li>Reached the finals as one of only 31 finalist teams among 17,326 competitors, contributing to the team Finnovators as a Back-End Developer.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <p class="entry-title"><b>“Əlaçı” Scholarship Program</b> — PASHA Holding, 2026</p>
+      <ul>
+        <li>Selected among around 100 top 3rd- and 4th-year undergraduates from 3,011 applicants across Azerbaijan for a one-year program of mentorship, development training, and career simulations.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <p class="entry-title"><b>Gold Medal</b> — Republican Subject Olympiad, Mathematics, 2022</p>
+    </div>
+  </section>
+
+  <section class="section section--certifications">
+    <h2 class="section-title">Certifications</h2>
+    <div class="row plain"><p>Amazon Junior Software Developer Professional Certificate — Coursera</p><span class="date">May 2025</span></div>
+    <div class="row plain"><p>Digital Payments &amp; Electronic Banking Services Certificate — Central Bank of Azerbaijan</p><span class="date">Nov 2024</span></div>
+    <div class="row plain"><p>IELTS Academic 6.5/9 — British Council</p><span class="date">Apr 2023</span></div>
+  </section>
+
+  <section class="section section--languages">
+    <h2 class="section-title">Languages</h2>
+    <p class="lang">Azerbaijani — Native</p>
+    <p class="lang">English — Upper-Intermediate (B2)</p>
+  </section>
+</div>
+
+</body>
+</html>

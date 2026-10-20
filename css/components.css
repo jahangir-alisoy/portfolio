@@ -50,11 +50,15 @@
 
 .nav {
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   gap: 0.15rem;
   padding: 0.3rem;
   border-radius: var(--radius-pill);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .nav a {
@@ -65,7 +69,8 @@
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--color-text-muted);
-  transition: color var(--transition-fast);
+  -webkit-user-drag: none;
+  transition: color var(--transition-fast), transform 280ms var(--ease-spring);
 }
 
 .nav a:hover,
@@ -78,12 +83,42 @@
   top: 0.3rem;
   bottom: 0.3rem;
   left: 0;
+  z-index: 0;
   width: 0;
   border-radius: var(--radius-pill);
-  background: var(--gradient-surface), var(--color-surface-raised);
-  border: 1px solid var(--color-border-strong);
-  box-shadow: var(--shadow-sm), 0 4px 10px -4px rgba(0, 0, 0, 0.25);
-  transition: transform var(--transition-base), width var(--transition-base);
+  background-color: var(--lg-fill-strong);
+  background-image: var(--lg-sheen);
+  box-shadow: var(--lg-rim), var(--lg-depth);
+  transform: translate3d(var(--lens-x, 0px), 0, 0) scale(var(--lens-scale, 1));
+  pointer-events: none;
+  will-change: transform, width;
+}
+
+.nav.is-ready .nav__indicator {
+  transition: transform 520ms var(--ease-spring), width 360ms var(--ease-out), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.nav.is-dragging .nav__indicator {
+  --lens-scale: 1.14;
+  background-color: var(--lg-fill);
+  box-shadow: var(--lg-rim), inset 0 0 0 1px var(--lg-border), var(--shadow-card-hover);
+  backdrop-filter: saturate(180%) brightness(1.06);
+  -webkit-backdrop-filter: saturate(180%) brightness(1.06);
+  transition: transform 140ms var(--ease-out), width 240ms var(--ease-out), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.nav.is-dragging,
+.nav.is-dragging a {
+  cursor: grabbing;
+}
+
+.nav a.is-under-lens {
+  color: var(--color-text);
+  transform: scale(1.08);
+}
+
+.nav.is-dragging a.is-active:not(.is-under-lens) {
+  color: var(--color-text-muted);
 }
 
 .theme-toggle,
@@ -417,6 +452,7 @@
 
 .icon-tile--teal { --tone: var(--color-accent); }
 .icon-tile--amber { --tone: var(--color-amber); }
+.icon-tile--silver { --tone: var(--color-silver); }
 .icon-tile--green { --tone: var(--color-green); }
 .icon-tile--indigo { --tone: var(--color-indigo); }
 
@@ -871,6 +907,24 @@
 
 .honor-card:nth-child(even) .showcase {
   order: 2;
+}
+
+.honor-card--silver {
+  border-color: color-mix(in srgb, var(--color-silver) 35%, transparent);
+  background: linear-gradient(135deg, var(--color-silver-soft), transparent 60%), var(--gradient-surface), var(--color-surface);
+}
+
+.honor-card--silver:hover {
+  border-color: color-mix(in srgb, var(--color-silver) 55%, transparent);
+}
+
+.honor-card--silver .honor-card__meta {
+  color: var(--color-silver);
+}
+
+.honor-card--silver .showcase__thumb[aria-current="true"] {
+  border-color: var(--color-silver);
+  box-shadow: 0 0 0 1px var(--color-silver);
 }
 
 .honor-card__body {
