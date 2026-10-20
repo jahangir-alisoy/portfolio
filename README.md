@@ -37,7 +37,7 @@ js/
   themeToggle.js          Dark/light switch, remembers the choice in localStorage
   scrollProgress.js       Fills the top progress bar as you scroll the page
   revealOnScroll.js        Fades/slides sections in as they enter the viewport
-  navActive.js             Tracks the active section and slides the nav pill to it
+  navActive.js             Tracks the active section and springs the liquid glass nav pill to it; drag the pill across tabs to pick one
   typewriter.js            Types/deletes the rotating hero tagline
   tilt.js                  Subtle cursor tilt and glare on cards marked with data-tilt
   backToTop.js             Floating back-to-top button
@@ -56,6 +56,9 @@ js/
   vendor/three/            Three.js r186 (MIT), served locally
 assets/
   favicon.svg, photos, project screenshots, resume.pdf
+cv/
+  resume.html              Resume source; `npm run cv` rebuilds assets/resume.pdf from it
+  fonts/                   Gelasio (SIL OFL), embedded in the PDF
 ```
 
 Every JS file is self-contained and only touches its own piece of the page —
