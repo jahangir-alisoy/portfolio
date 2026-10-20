@@ -417,6 +417,7 @@
 
 .icon-tile--teal { --tone: var(--color-accent); }
 .icon-tile--amber { --tone: var(--color-amber); }
+.icon-tile--silver { --tone: var(--color-silver); }
 .icon-tile--green { --tone: var(--color-green); }
 .icon-tile--indigo { --tone: var(--color-indigo); }
 
@@ -871,6 +872,24 @@
 
 .honor-card:nth-child(even) .showcase {
   order: 2;
+}
+
+.honor-card--silver {
+  border-color: color-mix(in srgb, var(--color-silver) 35%, transparent);
+  background: linear-gradient(135deg, var(--color-silver-soft), transparent 60%), var(--gradient-surface), var(--color-surface);
+}
+
+.honor-card--silver:hover {
+  border-color: color-mix(in srgb, var(--color-silver) 55%, transparent);
+}
+
+.honor-card--silver .honor-card__meta {
+  color: var(--color-silver);
+}
+
+.honor-card--silver .showcase__thumb[aria-current="true"] {
+  border-color: var(--color-silver);
+  box-shadow: 0 0 0 1px var(--color-silver);
 }
 
 .honor-card__body {

@@ -54,6 +54,8 @@
   --color-indigo-soft: rgba(158, 171, 255, 0.13);
   --color-amber: #e9b968;
   --color-amber-soft: rgba(233, 185, 104, 0.13);
+  --color-silver: #c5ccd8;
+  --color-silver-soft: rgba(197, 204, 216, 0.13);
   --color-green: #82d9a2;
   --color-green-soft: rgba(130, 217, 162, 0.12);
 
@@ -113,6 +115,8 @@
   --color-indigo-soft: rgba(71, 87, 201, 0.1);
   --color-amber: #94600f;
   --color-amber-soft: rgba(201, 138, 36, 0.14);
+  --color-silver: #5c6779;
+  --color-silver-soft: rgba(120, 132, 152, 0.14);
   --color-green: #2f7a47;
   --color-green-soft: rgba(47, 122, 71, 0.11);
 
