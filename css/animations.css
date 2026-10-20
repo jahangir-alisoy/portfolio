@@ -57,7 +57,8 @@
   .hero__canvas,
   .device,
   .entry-card,
-  .resume-card__sheet {
+  .resume-card__sheet,
+  .nav.is-ready .nav__indicator {
     transition: none;
   }
 
