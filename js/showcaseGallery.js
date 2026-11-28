@@ -28,6 +28,7 @@
         var caption = slide.querySelector('figcaption');
         return {
             src: image.src,
+            full: image.dataset.full || image.src,
             alt: image.alt,
             caption: caption ? caption.textContent.trim() : ''
         };
@@ -104,7 +105,7 @@
         function show(target) {
             var photo = photos[target];
             index = target;
-            image.src = photo.src;
+            image.src = photo.full;
             image.alt = photo.alt;
             caption.textContent = photo.caption;
             caption.hidden = !photo.caption;

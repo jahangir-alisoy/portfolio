@@ -42,7 +42,7 @@ js/
   tilt.js                  Subtle cursor tilt and glare on cards marked with data-tilt
   backToTop.js             Floating back-to-top button
   projectGallery.js        Project screenshot carousel
-  showcaseGallery.js       Honors photo showcase with full-screen lightbox
+  showcaseGallery.js       Honors photo showcase with full-screen lightbox; an image's data-full, if set, is what the lightbox shows instead
   main.js                  Mobile nav toggle, footer year, header scroll state
   scene/                   Three.js hero scene (ES modules)
     heroScene.js            Wires everything together, pauses when off-screen or hidden
@@ -56,6 +56,7 @@ js/
   vendor/three/            Three.js r186 (MIT), served locally
 assets/
   favicon.svg, photos, project screenshots, resume.pdf
+  teknofest.pdf            Source of teknofest-certificate.jpg (the certificate, cropped) and teknofest-certificate-full.jpg (the whole page)
 cv/
   resume.html              Resume source; `npm run cv` rebuilds assets/resume.pdf from it
   fonts/                   Gelasio (SIL OFL), embedded in the PDF
