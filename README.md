@@ -57,9 +57,6 @@ js/
 assets/
   favicon.svg, photos, project screenshots, resume.pdf
   teknofest.pdf            Source of teknofest-certificate.jpg (the certificate, cropped) and teknofest-certificate-full.jpg (the whole page)
-cv/
-  resume.html              Resume source; `npm run cv` rebuilds assets/resume.pdf from it
-  fonts/                   Gelasio (SIL OFL), embedded in the PDF
 ```
 
 Every JS file is self-contained and only touches its own piece of the page —
