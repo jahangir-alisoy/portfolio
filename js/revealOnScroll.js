@@ -17,7 +17,10 @@
 
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
+      if (!entry.isIntersecting) {
+        return;
+      }
+
       var el = entry.target;
       el.classList.add('is-visible');
       observer.unobserve(el);
